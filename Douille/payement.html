@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+function showNotif(message) {
+    const notif = document.createElement("div");
+    notif.className = "notification show";
+    notif.innerText = message;
+
+    document.body.appendChild(notif);
+
+    setTimeout(() => {
+        notif.classList.remove("show");
+        setTimeout(() => notif.remove(), 400);
+    }, 3000);
+}
+button.addEventListener("click", () => {
+
+    showNotif("⏳ Redirection vers le paiement...");
+
+    fetch("/create-checkout-session", {
+        method: "POST",
+    })
+    .then(res => res.json())
+    .then(data => {
+        return stripe.redirectToCheckout({ sessionId: data.id });
+    })
+    .catch(error => {
+        console.error("Erreur:", error);
+        showNotif("❌ Erreur de paiement");
+    });
+});
